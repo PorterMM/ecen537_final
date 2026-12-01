@@ -2,7 +2,7 @@
 
 Development environment for a ROS 2 robot arm project using Gazebo and camera feedback. The container includes **Ubuntu 24.04, ROS 2 Jazzy, and Gazebo Harmonic**, plus RViz, MoveIt 2 / MoveIt Servo, ros2_control, Gazebo control integration, camera tools, OpenCV with ArUco, NumPy, SciPy, and Matplotlib. C++ and Python development tools are included.
 
-This is the environment foundation. An arm model, robot configuration, camera setup, and visual servoing nodes still need to be added. Starting the container does not start a robot or a simulation.
+The workspace includes a two-link arm, a simulated RealSense D405 end effector, and a visual servoing node. Starting the container does not start the simulation.
 
 Supported hosts are Ubuntu 24.04 Desktop and Windows 11 with Ubuntu 24.04 in WSL2. GUI windows use X11/XWayland on Ubuntu and WSLg on Windows. Software rendering is enabled, so an NVIDIA GPU or NVIDIA Container Toolkit is not required. Simulation can be slower than real time.
 
@@ -360,7 +360,59 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Run the build commands once packages exist; `src/` starts empty. Source `install/setup.bash` in existing shells after a build; new helper shells pick it up automatically. Build outputs under `ros2_ws/build`, `install`, and `log` are ignored by Git. Put persistent new system dependencies in the Dockerfile so teammates get them when rebuilding.
+Source `install/setup.bash` in existing shells after a build. New helper shells pick it up automatically. Build outputs under `ros2_ws/build`, `install`, and `log` are ignored by Git. Put persistent new system dependencies in the Dockerfile so teammates get them when rebuilding.
+
+### Launch the arm with the D405
+
+Build and source the workspace, then run this in the container:
+
+```bash
+ros2 launch two_link_arm arm_camera.launch.py
+```
+
+For a server with offscreen rendering, add `gazebo_options:="-s --headless-rendering"`.
+
+The D405 housing measures 42 × 42 × 23 mm and weighs 60 g. The simulated camera looks straight down from the center of the housing face and publishes 1280 × 720 images at 30 Hz. The model uses the D405's nominal 87° horizontal field of view and 7–50 cm ideal depth range. Square pixels give the simulation about 56° vertical field of view. Gazebo renders depth directly from the scene. [RealSense D405 specifications](https://www.realsenseai.com/products/stereo-depth-camera-d405/) · [D405 mechanical drawing](https://www.realsenseai.com/wp-content/uploads/2025/08/Intel-RealSense-D400-Series-Datasheet-August-2025.pdf#page=145)
+
+| ROS topic | Data |
+| --- | --- |
+| `/camera/image_raw` | `rgb8` color image |
+| `/camera/camera_info` | Calibration for the rendered image |
+| `/camera/depth/image_raw` | `32FC1` optical depth in meters |
+| `/joint_states` | Measured angles of `joint1` and `joint2` in radians |
+| `/joint1/position_cmd`, `/joint2/position_cmd` | `std_msgs/Float64` position setpoints in radians |
+| `/clock` | Gazebo simulation time |
+
+The image and calibration headers use `d405_optical_frame`. Check the streams and the arm-to-camera transform from another container shell:
+
+```bash
+ros2 topic echo /camera/image_raw --once --no-arr
+ros2 topic echo /camera/camera_info --once
+ros2 topic echo /camera/depth/image_raw --once --no-arr
+ros2 topic echo /joint_states --once
+ros2 run tf2_ros tf2_echo link2 d405_optical_frame --ros-args -p use_sim_time:=true
+```
+
+#### Feed the purple-dot servo
+
+The servo node needs a color image, camera calibration, and measured joint angles. It accepts `rgb8`, `bgr8`, `rgba8`, and `bgra8`. It finds the largest purple contour of at least 80 px² and uses its centroid `(u, v)`. The controller combines that pixel position with the two joint angles, the arm and mount geometry, and a fixed `depth_m`. It uses the camera's principal point as the desired pixel and sends joint position setpoints to move the arm horizontally. The node does not subscribe to the depth image.
+
+Run the existing node with motion disabled and use a runtime depth override for this mount. The modeled optical origin is 87 mm above the floor and the purple disk's top is 10 mm above the floor.
+
+```bash
+ros2 run visual_servoing ibvs_node --ros-args \
+  --params-file "$(ros2 pkg prefix --share visual_servoing)/config/ibvs_params.yaml" \
+  -p use_sim_time:=true -p depth_m:=0.077 -p enabled:=false
+```
+
+View `/ibvs/debug_image` in RViz using an Image display. The dot may start outside the camera view. To exercise convergence with the checked-in target pose, stop the servo node before sending these temporary position commands:
+
+```bash
+ros2 topic pub --once /joint1/position_cmd std_msgs/msg/Float64 '{data: -0.12}'
+ros2 topic pub --once /joint2/position_cmd std_msgs/msg/Float64 '{data: 1.42}'
+```
+
+Let the joints settle, restart the servo node with the same parameters, and confirm the centroid appears in the debug image. Enable it with `ros2 param set /ibvs_node enabled true` and look for the centered message when the error drops below 3 pixels. With a dot outside the camera view, the controller holds its last joint setpoints.
 
 ### Start an empty Gazebo world
 
@@ -370,7 +422,7 @@ Start the container in GUI mode. **Inside a container shell:**
 ros2 launch ros_gz_sim gz_sim.launch.py gz_args:="-r /opt/ecen537/worlds/empty.sdf"
 ```
 
-A Gazebo window should open with a ground plane. The provided world uses only local assets and does not download a robot from Gazebo Fuel. Press **Ctrl+C** in its terminal to stop it. This launches Gazebo; topic bridges, arm controllers, and cameras will be configured when the robot is added.
+A Gazebo window should open with a ground plane. The provided world uses only local assets. Press **Ctrl+C** in its terminal to stop it.
 
 For a **headless physics server**, use this **inside the container** instead:
 
@@ -378,7 +430,7 @@ For a **headless physics server**, use this **inside the container** instead:
 gz sim -s -r /opt/ecen537/worlds/empty.sdf
 ```
 
-Press **Ctrl+C** to stop. A future camera may need additional headless rendering configuration; this command currently exercises the empty simulation server.
+Press **Ctrl+C** to stop the empty simulation server.
 
 ### Start RViz
 

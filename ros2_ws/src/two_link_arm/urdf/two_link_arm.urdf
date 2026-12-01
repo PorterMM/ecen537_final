@@ -135,7 +135,7 @@
 
   </link>
 
-  <!-- End effector -->
+  <!-- RealSense D405 housing beneath the tip of link 2 -->
   <joint name="end_effector_joint" type="fixed">
     <parent link="link2"/>
     <child link="end_effector"/>
@@ -145,21 +145,68 @@
   <link name="end_effector">
 
     <visual>
+      <origin xyz="0 0 -0.0215"/>
       <geometry>
-        <sphere radius="0.012"/>
+        <box size="0.042 0.042 0.023"/>
       </geometry>
       <material name="gray"/>
     </visual>
 
+    <collision>
+      <origin xyz="0 0 -0.0215"/>
+      <geometry>
+        <box size="0.042 0.042 0.023"/>
+      </geometry>
+    </collision>
+
     <inertial>
-      <mass value="0.01"/>
-      <inertia ixx="0.000000576" ixy="0" ixz="0"
-               iyy="0.000000576" iyz="0" izz="0.000000576"/>
+      <origin xyz="0 0 -0.0215"/>
+      <mass value="0.060"/>
+      <inertia ixx="0.000011465" ixy="0" ixz="0"
+               iyy="0.000011465" iyz="0" izz="0.00001764"/>
     </inertial>
 
   </link>
 
-  <!-- Joint position controllers -->
+  <!-- Optical x is image right (link forward), y is image down, z looks down. -->
+  <joint name="d405_optical_joint" type="fixed">
+    <parent link="end_effector"/>
+    <child link="d405_optical_frame"/>
+    <origin xyz="0 0 -0.033" rpy="3.141592653589793 0 0"/>
+  </joint>
+
+  <link name="d405_optical_frame"/>
+
+  <gazebo reference="end_effector">
+    <sensor name="d405" type="rgbd_camera">
+      <!-- Gazebo looks along +X, with image right along -Y. -->
+      <pose>0 0 -0.033 -1.570796326794897 1.570796326794897 0</pose>
+      <topic>/d405</topic>
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <camera>
+        <optical_frame_id>d405_optical_frame</optical_frame_id>
+        <horizontal_fov>1.518436449235067</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.01</near>
+          <far>10.0</far>
+        </clip>
+        <depth_camera>
+          <clip>
+            <near>0.07</near>
+            <far>0.50</far>
+          </clip>
+        </depth_camera>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- Joint position controllers and measured joint feedback -->
   <gazebo>
 
     <plugin filename="gz-sim-joint-position-controller-system"
@@ -170,6 +217,13 @@
       <i_gain>0</i_gain>
       <d_gain>1</d_gain>
 
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <joint_name>joint1</joint_name>
+      <joint_name>joint2</joint_name>
+      <update_rate>60</update_rate>
     </plugin>
 
     <plugin filename="gz-sim-joint-position-controller-system"
