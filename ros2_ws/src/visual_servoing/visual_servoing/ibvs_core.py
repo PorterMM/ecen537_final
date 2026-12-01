@@ -1,4 +1,4 @@
-,"""
+"""
 ibvs_core.py -- Image-Based Visual Servoing for a horizontal 2-DoF planar arm
 with a downward-looking camera on the end of link 2.
 
