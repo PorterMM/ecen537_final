@@ -397,12 +397,12 @@ ros2 run tf2_ros tf2_echo link2 d405_optical_frame --ros-args -p use_sim_time:=t
 
 The servo node needs a color image, camera calibration, and measured joint angles. It accepts `rgb8`, `bgr8`, `rgba8`, and `bgra8`. It finds the largest purple contour of at least 80 px² and uses its centroid `(u, v)`. The controller combines that pixel position with the two joint angles, the arm and mount geometry, and a fixed `depth_m`. It uses the camera's principal point as the desired pixel and sends joint position setpoints to move the arm horizontally. The node does not subscribe to the depth image.
 
-Run the existing node with motion disabled and use a runtime depth override for this mount. The modeled optical origin is 87 mm above the floor and the purple disk's top is 10 mm above the floor.
+Run the node with motion disabled for manual servoing. The modeled optical origin is 367 mm above the floor and the purple disk's top is 10 mm above the floor, so the configured `depth_m` is 0.357 m.
 
 ```bash
 ros2 run visual_servoing ibvs_node --ros-args \
   --params-file "$(ros2 pkg prefix --share visual_servoing)/config/ibvs_params.yaml" \
-  -p use_sim_time:=true -p depth_m:=0.077 -p enabled:=false
+  -p use_sim_time:=true -p depth_m:=0.357 -p enabled:=false
 ```
 
 View `/ibvs/debug_image` in RViz using an Image display. The dot may start outside the camera view. To exercise convergence with the checked-in target pose, stop the servo node before sending these temporary position commands:
@@ -413,6 +413,25 @@ ros2 topic pub --once /joint2/position_cmd std_msgs/msg/Float64 '{data: 1.42}'
 ```
 
 Let the joints settle, restart the servo node with the same parameters, and confirm the centroid appears in the debug image. Enable it with `ros2 param set /ibvs_node enabled true` and look for the centered message when the error drops below 3 pixels. With a dot outside the camera view, the controller holds its last joint setpoints.
+
+#### Find a randomized target automatically
+
+With Gazebo running and the servo node stopped, run the existing randomizers from the workspace root and let the arm settle:
+
+```bash
+python3 src/two_link_arm/scripts/random_target.py
+python3 src/two_link_arm/scripts/random_joints.py
+```
+
+Then start the search:
+
+```bash
+ros2 run visual_servoing ibvs_node --ros-args \
+  --params-file "$(ros2 pkg prefix --share visual_servoing)/config/ibvs_params.yaml" \
+  -p use_sim_time:=true -p depth_m:=0.357 -p search_enabled:=true -p enabled:=true
+```
+
+The camera checks its starting view, then sweeps rings at 0.85, 0.60, 0.35, and 0.15 m from the base. Three consecutive usable detections trigger visual servoing. If the dot disappears, the arm holds for 0.5 seconds, then resumes its interrupted sweep. If tracking runs into a joint stop, the search checks the same ring from the opposite end. The arm holds after exhausting the search. Run `ros2 param set /ibvs_node enabled false` before rerandomizing, then set `enabled` to `true` to start a fresh search.
 
 ### Start an empty Gazebo world
 

@@ -13,7 +13,7 @@ ibvs_node:
     # --- geometry: MEASURE THESE FROM YOUR MODEL ---
     link1: 0.50              # [m] joint1 -> joint2 (from two_link_arm.urdf)
     link2: 0.50              # [m] joint2 -> end_effector/camera (from URDF)
-    depth_m: 0.357          # [m] lens at z=0.12 minus target centre z=0.005
+    depth_m: 0.357           # [m] optical origin z=0.367 minus target surface z=0.010
     cam_offset_forward: 0.0  # camera offset from link-2 tip, along link 2 [m]
     cam_offset_left: 0.0     # camera offset from link-2 tip, to the left of link 2 [m]
     mount_yaw_deg: 0.0       # run once with calibrate_yaw:=true to find this
@@ -33,4 +33,5 @@ ibvs_node:
     tol_px: 3.0              # stop when the pixel error is below this
     lost_timeout_s: 0.5      # stop if the circle isn't seen for this long
     enabled: false           # enable only after image/state/command bridges are confirmed
+    search_enabled: false    # set at startup to sweep until the purple target is visible
     calibrate_yaw: false
