@@ -1,1 +1,0 @@
-trial,seed,target_x_m,target_y_m,start_camera_x_m,start_camera_y_m,start_distance_m,search_time_to_find_s,found_camera_x_m,found_camera_y_m,distance_at_find_m,time_to_center_s,center_camera_x_m,center_camera_y_m,camera_travel_m,final_distance_m,final_offset_x_mm,final_offset_y_mm,center_error_px,result,log_file

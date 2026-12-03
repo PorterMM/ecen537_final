@@ -25,7 +25,9 @@ SWEEP_DIRECTION = 1.0  # Positive joint-1 rotation for every ring.
 
 
 class CircularSearch:
-    def __init__(self, arm, start):
+    """Plan and follow successive rings around the arm base."""
+
+    def __init__(self, arm, start, elbow_sign=0):
         self.arm = arm
         forward = arm.l2 + arm.cam_offset[0]
         left = arm.cam_offset[1]
@@ -33,7 +35,9 @@ class CircularSearch:
         if not (arm.l1 > 0 and self.length > 0):
             raise ValueError('Circular search requires two nonzero effective link lengths')
         self.offset_angle = math.atan2(left, forward)
-        self.elbow_sign = 1 if start[1] + self.offset_angle >= 0 else -1
+        if elbow_sign not in (-1, 0, 1):
+            raise ValueError('Elbow sign must be -1, 0 (automatic), or 1')
+        self.elbow_sign = elbow_sign or (1 if start[1] + self.offset_angle >= 0 else -1)
 
         self.waypoints = deque()
         self.rejoin_waypoint = None
@@ -55,6 +59,7 @@ class CircularSearch:
         self.reset_progress()
 
     def elbow_at_radius(self, radius):
+        """Solve the elbow angle on the current branch for a camera radius."""
         first = self.arm.l1
         cosine = (radius ** 2 - first ** 2 - self.length ** 2) / (2 * first * self.length)
         if not -1 <= cosine <= 1:
@@ -88,8 +93,9 @@ class CircularSearch:
             return False
         elbow += self.offset_angle
         heading = math.atan2(target[1], target[0])
-        first_joint = heading - math.atan2(self.length * math.sin(elbow),
-                                            self.arm.l1 + self.length * math.cos(elbow))
+        first_joint = heading - math.atan2(
+            self.length * math.sin(elbow), self.arm.l1 + self.length * math.cos(elbow)
+        )
         # Lift the equivalent IK angle to the turn nearest the measured joint
         # angle. This preserves the continuous joint's unwrapped position.
         first_joint = q[0] + math.remainder(first_joint - q[0], math.tau)
@@ -99,10 +105,12 @@ class CircularSearch:
         return lo - 1e-5 <= first_joint <= hi + 1e-5
 
     def reset_progress(self):
+        """Clear the progress timer for the current waypoint."""
         self.best_distance = math.inf
         self.last_progress = None
 
     def resume_from(self, position):
+        """Rejoin the sweep where tracking began."""
         if self.waypoints:
             self.rejoin_waypoint = position.copy()
             self.waypoints.appendleft(self.rejoin_waypoint)

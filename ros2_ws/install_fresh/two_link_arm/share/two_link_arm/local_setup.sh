@@ -1,1 +1,0 @@
-/home/tband99/repos/ecen537_final/ros2_ws/build/two_link_arm/ament_cmake_environment_hooks/local_setup.sh

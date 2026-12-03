@@ -3,6 +3,11 @@ build/
 install/
 log/
 .colcon/
+/ros2_ws/build_fresh/
+/ros2_ws/install_fresh/
+/ros2_ws/log_fresh/
+/search_results/
+/sim_result.png
 
 # ROS runtime data and recorded sensor data
 .ros/

@@ -1,6 +1,5 @@
 """
-ibvs_core.py -- Image-Based Visual Servoing for a horizontal 2-DoF planar arm
-with a downward-looking camera on the end of link 2.
+Image-based visual servoing for a horizontal arm with a downward camera.
 
 Pure numpy + OpenCV. No ROS, no Toolbox needed, so it can be unit-tested and
 reused unchanged in the ROS 2 node.
@@ -23,9 +22,10 @@ Control law (Corke, Robotic Vision & Control, Eq. 15.9 and 15.14):
 Here J_img @ J_cam is 2x2 (one point feature, two joints).
 """
 
-from dataclasses import dataclass, field
-import numpy as np
+from dataclasses import dataclass
+
 import cv2
+import numpy as np
 
 
 # --------------------------------------------------------------------------
@@ -34,6 +34,7 @@ import cv2
 @dataclass
 class Camera:
     """Pinhole camera with square pixels. f_px = focal length in pixels."""
+
     width: int = 640
     height: int = 480
     f_px: float = 337.0
@@ -55,10 +56,11 @@ class Camera:
 @dataclass
 class Arm:
     """Planar 2R arm with a downward camera."""
+
     l1: float = 0.30            # link lengths [m]
     l2: float = 0.25
     cam_height: float = 0.30    # camera height above the table [m]
-    cam_offset: tuple = (0.0, 0.0)  # camera offset from link-2 tip, (forward, left) in link-2 frame [m]
+    cam_offset: tuple = (0.0, 0.0)  # Offset in link-2 coordinates (forward, left).
     mount_yaw: float = 0.0      # rotation of camera x-axis relative to link-2 heading [rad]
     q_limits: tuple = ((-np.pi, np.pi), (-2.8, 2.8))  # joint limits [rad]
 
@@ -125,7 +127,7 @@ def image_jacobian_point(p, Z, cam: Camera):
 def ibvs_qdot(q, p, Z, arm: Arm, cam: Camera, p_star=None,
               gain=0.5, damping=20.0, qdot_max=1.0, tol_px=3.0):
     """
-    One IBVS step.
+    Compute one IBVS step.
 
     q       : current joint angles (2,)
     p       : current pixel position of the circle centroid (u, v)
@@ -156,6 +158,7 @@ def ibvs_qdot(q, p, Z, arm: Arm, cam: Camera, p_star=None,
 
 
 def clamp_to_limits(q, arm: Arm):
+    """Clamp both joint angles to the configured limits."""
     return np.array([np.clip(q[0], *arm.q_limits[0]), np.clip(q[1], *arm.q_limits[1])])
 
 
@@ -164,16 +167,17 @@ def clamp_to_limits(q, arm: Arm):
 # --------------------------------------------------------------------------
 def pick_mount_yaw(q0, dq, dp, p0, Z, arm: Arm, cam: Camera):
     """
-    Given one small jog test -- joints moved by dq (2,) from q0 and the circle
-    centroid moved by dp (2,) pixels from p0 -- decide which camera mount yaw
-    (0, +90, 180, -90 deg) best explains the observation.
+    Choose the mount yaw that best explains one calibration jog.
+
+    The joints moved by dq from q0 and the centroid moved by dp from p0.
+    Candidate mount angles are 0, +90, 180, and -90 degrees.
 
     returns (best_yaw, residuals_px dict, confidence = second_best/best residual)
     """
     J_img = image_jacobian_point(p0, Z, cam)
     res = {}
     for yaw in (0.0, np.pi / 2, np.pi, -np.pi / 2):
-        a = Arm(**{**arm.__dict__, "mount_yaw": yaw})
+        a = Arm(**{**arm.__dict__, 'mount_yaw': yaw})
         pred = J_img @ arm_jacobian_camera_frame(q0, a) @ np.asarray(dq, float)
         res[yaw] = float(np.linalg.norm(pred - np.asarray(dp, float)))
     ordered = sorted(res.items(), key=lambda kv: kv[1])
@@ -192,8 +196,9 @@ PURPLE_HI = np.array([165, 255, 255])
 
 def detect_purple(img, lo=PURPLE_LO, hi=PURPLE_HI, min_area_px=80, bgr=True):
     """
-    Find the largest purple blob.  img: HxWx3 uint8 (BGR by default, RGB if bgr=False).
-    returns (u, v, area_px) or None.
+    Find the largest purple blob in a color image.
+
+    Return (u, v, area_px) or None. The input is HxWx3 uint8 in BGR by default.
     """
     conv = cv2.COLOR_BGR2HSV if bgr else cv2.COLOR_RGB2HSV
     hsv = cv2.cvtColor(img, conv)
@@ -207,6 +212,6 @@ def detect_purple(img, lo=PURPLE_LO, hi=PURPLE_HI, min_area_px=80, bgr=True):
     if area < min_area_px:
         return None
     m = cv2.moments(c)
-    if m["m00"] <= 0:
+    if m['m00'] <= 0:
         return None
-    return m["m10"] / m["m00"], m["m01"] / m["m00"], float(area)
+    return m['m10'] / m['m00'], m['m01'] / m['m00'], float(area)

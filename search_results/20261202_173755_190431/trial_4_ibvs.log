@@ -1,5 +1,0 @@
-[INFO] [1796258492.075724196] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
-[INFO] [1796258492.263023063] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
-[INFO] [1796258492.442356868] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[75.398453,-0.000537] camera_xy=[1.000000,-0.000039]
-[WARN] [1796258548.475365613] [ibvs_node]: Circular search exhausted, holding position. TRIAL_EVENT SEARCH_FAILED outcome=exhausted q=[100.528526,-2.839759] camera_xy=[0.022241,-0.148690]
-[ros2run]: Received signal:  Terminated

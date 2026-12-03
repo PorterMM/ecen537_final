@@ -4,6 +4,28 @@ Development environment for a ROS 2 robot arm project using Gazebo and camera fe
 
 The workspace includes a two-link arm, a simulated RealSense D405 end effector, and a visual servoing node. Starting the container does not start the simulation.
 
+## Run back-to-back trials
+
+From the repository root in a **host desktop terminal**, build the image once with `./scripts/dev.sh build`. If a previous demo is still open, stop it with `./scripts/dev.sh down`. Then start the GUI container and connect:
+
+```bash
+./scripts/dev.sh up
+./scripts/dev.sh shell
+```
+
+In the **container shell**, build the workspace and run the batch:
+
+```bash
+colcon build --base-paths src --symlink-install
+bash src/two_link_arm/scripts/run_search_trials.sh 5
+```
+
+The runner opens Gazebo, resets both joints together, and moves the target before each trial. Batch searches fold joint 2 in the positive direction. The runner proceeds as soon as the dot is centered and closes Gazebo when the batch finishes. Set `TRIAL_HOLD_SECONDS=4` if you want time to watch each centered pose. Set `SEED_BASE=3` to repeat the same target sequence.
+
+For offscreen rendering, use `./scripts/dev.sh up --headless` on the host and pass `--headless` before the trial count inside the container.
+
+Each run writes `trials.csv`, `summary.txt`, and logs under `search_results/`. `time_to_center_s` includes the search. `camera_displacement_m` measures the straight-line movement from the initial camera position to its final position.
+
 Supported hosts are Ubuntu 24.04 Desktop and Windows 11 with Ubuntu 24.04 in WSL2. GUI windows use X11/XWayland on Ubuntu and WSLg on Windows. Software rendering is enabled, so an NVIDIA GPU or NVIDIA Container Toolkit is not required. Simulation can be slower than real time.
 
 ## 1. Install prerequisites
@@ -147,18 +169,18 @@ Your Windows prerequisites are now ready. Continue to **[2. Get the project](#2-
    ```bash
    mkdir -p ~/repos
    cd ~/repos
-   git clone --branch dockerenv git@github.com:PorterMM/ecen537_final.git
+   git clone --branch arm/camera git@github.com:PorterMM/ecen537_final.git
    cd ecen537_final
    ```
 
    SSH cloning requires a GitHub SSH key configured in this Linux/WSL account; follow [GitHub's SSH setup instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh). Alternatively, clone using HTTPS and your GitHub credentials when required:
 
    ```bash
-   git clone --branch dockerenv https://github.com/PorterMM/ecen537_final.git
+   git clone --branch arm/camera https://github.com/PorterMM/ecen537_final.git
    cd ecen537_final
    ```
 
-   On Windows, use `~/repos`, **not `/mnt/c/...`**, for Linux build performance and file permissions. On an existing checkout, `cd` to it and run `git switch dockerenv` instead of cloning. The branch must be available on GitHub before a teammate can clone it.
+   On Windows, clone under `~/repos` for Linux build performance and file permissions. In an existing checkout, use `git switch arm/camera`.
 
 2. **Host terminal:** optionally create local configuration:
 
@@ -340,23 +362,15 @@ This verifies installed ROS packages, Python imports, OpenCV ArUco, and the Gaze
 Smoke checks passed. Gazebo/RViz GUI rendering is a separate manual check.
 ```
 
-### Add and build ROS packages
+### Build the ROS workspace
 
-Put project packages under `ros2_ws/src/` on the host, or create one **inside the container**:
-
-```bash
-cd "$ROS_WS/src"
-ros2 pkg create --build-type ament_python --license Apache-2.0 visual_servoing
-cd "$ROS_WS"
-```
-
-After adding packages and declaring their dependencies in `package.xml`, run **inside the container**:
+From `$ROS_WS` inside the container, run `colcon build --base-paths src --symlink-install`. The image includes the project dependencies. If you add a dependency in `package.xml`, add it to the Dockerfile for teammates. To install and test a newly declared dependency in the current container:
 
 ```bash
 sudo apt update
 rosdep update --rosdistro jazzy
 rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
-colcon build --symlink-install
+colcon build --base-paths src --symlink-install
 source install/setup.bash
 ```
 
@@ -412,7 +426,7 @@ ros2 topic pub --once /joint1/position_cmd std_msgs/msg/Float64 '{data: -0.12}'
 ros2 topic pub --once /joint2/position_cmd std_msgs/msg/Float64 '{data: 1.42}'
 ```
 
-Let the joints settle, restart the servo node with the same parameters, and confirm the centroid appears in the debug image. Enable it with `ros2 param set /ibvs_node enabled true` and look for the centered message when the error drops below 3 pixels. With a dot outside the camera view, the controller holds its last joint setpoints.
+Let the joints settle, restart the servo node with the same parameters, and confirm the centroid appears in the debug image. Enable it with `ros2 param set /ibvs_node enabled true` and look for the centered message when the error drops below the configured 1.5-pixel tolerance. With a dot outside the camera view, the controller holds its last joint setpoints.
 
 #### Find a randomized target automatically
 
@@ -431,7 +445,7 @@ ros2 run visual_servoing ibvs_node --ros-args \
   -p use_sim_time:=true -p depth_m:=0.357 -p search_enabled:=true -p enabled:=true
 ```
 
-The camera checks its starting view, then sweeps rings at 0.85, 0.60, 0.35, and 0.15 m from the base. Three consecutive usable detections trigger visual servoing. If the dot disappears, the arm holds for 0.5 seconds, then resumes its interrupted sweep. If tracking runs into a joint stop, the search checks the same ring from the opposite end. The arm holds after exhausting the search. Run `ros2 param set /ibvs_node enabled false` before rerandomizing, then set `enabled` to `true` to start a fresh search.
+The camera checks its starting view, then makes one full turn at each radius of 0.85, 0.60, 0.35, and 0.15 m. Three consecutive usable detections trigger visual servoing. If the dot disappears, the arm holds for 0.5 seconds, then resumes its sweep. The arm holds after exhausting the search. Run `ros2 param set /ibvs_node enabled false` before rerandomizing, then set `enabled` to `true` to start a fresh search.
 
 ### Start an empty Gazebo world
 
@@ -459,7 +473,7 @@ Connect another shell with `./scripts/dev.sh shell` in a host terminal, then run
 rviz2
 ```
 
-RViz should open. With no robot or TF publishers running, an empty view and a fixed-frame warning are expected. Add the robot's frames and topics when those packages are available. Close the window or press **Ctrl+C** to stop RViz.
+With the arm launch running, set the RViz Fixed Frame to `world`. Add a RobotModel display using `/robot_description`, or add an Image display using `/ibvs/debug_image` while the servo node is running. Close RViz with **Ctrl+C**.
 
 ## 5. Docker tips and troubleshooting
 
@@ -527,4 +541,13 @@ The host-side helper tests can run without Docker:
 python3 -m unittest discover -s tests -v
 ```
 
-Passing these tests does not verify an image build or graphics. Run `build`, `up --headless`, and `smoke`, then manually launch Gazebo and RViz in GUI mode on each target host before considering that platform validated. The initial development host did not have Docker installed; image execution and Ubuntu/Windows GUI behavior have not been verified there.
+Inside the Jazzy container, after building the workspace, run the ROS tests and the standalone controller example:
+
+```bash
+source install/setup.bash
+colcon test --event-handlers console_cohesion+
+colcon test-result --verbose
+python3 src/visual_servoing/examples/sim_test.py
+```
+
+Add `--output /tmp/sim_result.png` to save the example plot. To check the complete Gazebo workflow locally, run `SEED_BASE=3 bash src/two_link_arm/scripts/run_search_trials.sh --headless 2`. Use the desktop quick start to check GUI rendering.

@@ -1,8 +1,0 @@
-source;share/two_link_arm/hook/cmake_prefix_path.ps1
-source;share/two_link_arm/hook/cmake_prefix_path.dsv
-source;share/two_link_arm/hook/cmake_prefix_path.sh
-source;share/two_link_arm/local_setup.bash
-source;share/two_link_arm/local_setup.dsv
-source;share/two_link_arm/local_setup.ps1
-source;share/two_link_arm/local_setup.sh
-source;share/two_link_arm/local_setup.zsh

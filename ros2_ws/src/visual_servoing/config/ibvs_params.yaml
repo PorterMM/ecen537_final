@@ -22,9 +22,9 @@ ibvs_node:
     joint2_limits: [-3.14159, 3.14159]
 
     # --- fallback intrinsics (camera_info overrides these when it arrives) ---
-    image_width: 640
-    image_height: 480
-    hfov_deg: 87.0           # Placeholder until a camera sensor is added to the URDF/SDF
+    image_width: 1280
+    image_height: 720
+    hfov_deg: 87.0
 
     # --- control ---
     rate_hz: 30.0
@@ -35,4 +35,5 @@ ibvs_node:
     lost_timeout_s: 0.5      # stop if the circle isn't seen for this long
     enabled: false           # enable only after image/state/command bridges are confirmed
     search_enabled: false    # set at startup to sweep until the purple target is visible
+    search_elbow_sign: 0     # 0 chooses from feedback, or use -1 / 1 for a fixed branch
     calibrate_yaw: false
