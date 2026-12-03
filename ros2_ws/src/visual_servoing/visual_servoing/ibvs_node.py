@@ -25,10 +25,12 @@ from sensor_msgs.msg import Image, CameraInfo, JointState
 from std_msgs.msg import Float64
 
 try:  # Works as a ROS package module or as a standalone downloaded file.
-    from .ibvs_core import (Arm, Camera, ibvs_qdot, detect_purple, pick_mount_yaw)
+    from .ibvs_core import (Arm, Camera, camera_position_xy, ibvs_qdot,
+                            detect_purple, pick_mount_yaw)
     from .circular_search import CircularSearch, CONFIRMATION_FRAMES
 except ImportError:
-    from ibvs_core import (Arm, Camera, ibvs_qdot, detect_purple, pick_mount_yaw)
+    from ibvs_core import (Arm, Camera, camera_position_xy, ibvs_qdot,
+                           detect_purple, pick_mount_yaw)
     from circular_search import CircularSearch, CONFIRMATION_FRAMES
 
 IDLE, CAL_WAIT, CAL_JOG, CAL_SETTLE, RUN = "IDLE", "CAL_WAIT", "CAL_JOG", "CAL_SETTLE", "RUN"
@@ -154,6 +156,12 @@ class IBVSNode(Node):
     def recent(self, timestamp, now):
         return 0 <= now - timestamp < self.lost_timeout
 
+    def pose_details(self):
+        """Format measured joint angles and camera XY for experiment logs."""
+        camera_xy = camera_position_xy(self.q, self.arm)
+        return (f"q=[{self.q[0]:.6f},{self.q[1]:.6f}] "
+                f"camera_xy=[{camera_xy[0]:.6f},{camera_xy[1]:.6f}]")
+
     # ---------------------------------------------------------------- callbacks
     def on_info(self, msg):
         if msg.width == 0 or msg.height == 0 or not np.isfinite(msg.k).all() or msg.k[0] <= 0:
@@ -171,7 +179,7 @@ class IBVSNode(Node):
                 self.q = positions
                 self.joint_time = self.now()
         except (ValueError, IndexError):
-            self.get_logger().warn(f"joint_states missing positions for {self.joint_names}",
+            self.get_logger().warning(f"joint_states missing positions for {self.joint_names}",
                                    throttle_duration_sec=5.0)
 
     def on_image(self, msg):
@@ -251,7 +259,7 @@ class IBVSNode(Node):
                 self.get_logger().info("Calibrating mount yaw: jogging joint 1 slightly...")
                 self.state = CAL_JOG
             else:
-                self.get_logger().warn("Calibration waiting: purple circle not visible", throttle_duration_sec=2.0)
+                self.get_logger().warning("Calibration waiting: purple circle not visible", throttle_duration_sec=2.0)
 
         elif self.state == CAL_JOG:
             jog = float(self.get_parameter("jog_speed").value)
@@ -280,13 +288,13 @@ class IBVSNode(Node):
                 self.get_logger().info(f"Calibration: mount_yaw = {np.degrees(yaw):.0f} deg "
                                        f"(confidence x{conf:.1f}). Put mount_yaw_deg:={np.degrees(yaw):.0f} in your params file.")
                 if conf < 2.0:
-                    self.get_logger().warn("Low calibration confidence -- check camera orientation / depth_m / hfov.")
+                    self.get_logger().warning("Low calibration confidence -- check camera orientation / depth_m / hfov.")
                 self.state = RUN
 
         elif self.state == RUN:
             if not self.fresh_det():
                 self.send(np.zeros(2))
-                self.get_logger().warn("No purple circle in view -- holding still", throttle_duration_sec=2.0)
+                self.get_logger().warning("No purple circle in view -- holding still", throttle_duration_sec=2.0)
                 return
             self.track_target()
 
@@ -296,7 +304,10 @@ class IBVSNode(Node):
         )
         self.send(qdot)
         if done and not self.done_logged:
-            self.get_logger().info(f"Centred over circle (error {np.linalg.norm(e):.1f}px). q={np.round(self.q, 3)}")
+            self.get_logger().info(
+                f"Centred over circle (error {np.linalg.norm(e):.1f}px). "
+                f"TRIAL_EVENT CENTERED {self.pose_details()} "
+                f"error_px={np.linalg.norm(e):.3f}")
             self.done_logged = True
         elif not done:
             self.done_logged = False
@@ -335,7 +346,8 @@ class IBVSNode(Node):
             self.done_logged = False
             self.search_paused = False
             self.send_position(self.q)
-            self.get_logger().info("Circular search started")
+            self.get_logger().info(
+                f"Circular search started. TRIAL_EVENT SEARCH_STARTED {self.pose_details()}")
         elif self.search_paused:
             self.search_paused = False
             self.q_cmd = self.q.copy()
@@ -350,7 +362,11 @@ class IBVSNode(Node):
         if self.confirmed_frames >= CONFIRMATION_FRAMES and self.fresh_det():
             self.tracking_entry = self.q.copy()
             self.q_cmd = self.q.copy()
-            self.get_logger().info("Purple target confirmed, engaging visual servo")
+            pixel = np.asarray(self.det[:2], float)
+            self.get_logger().info(
+                "Purple target confirmed, engaging visual servo. "
+                f"TRIAL_EVENT TARGET_FOUND {self.pose_details()} "
+                f"pixel=[{pixel[0]:.2f},{pixel[1]:.2f}]")
             self.track_target()
             return
         if now - self.search_started < SEARCH_START_DWELL:
@@ -362,7 +378,9 @@ class IBVSNode(Node):
         else:
             self.send_position(self.q)
             self.search_finished = True
-            self.get_logger().warn(f"Circular search {outcome}, holding position")
+            self.get_logger().warning(
+                f"Circular search {outcome}, holding position. "
+                f"TRIAL_EVENT SEARCH_FAILED outcome={outcome} {self.pose_details()}")
 
     def pause_search(self, joints_fresh):
         if self.search is None or self.search_paused:
@@ -371,7 +389,7 @@ class IBVSNode(Node):
         self.confirmed_frames = 0
         if joints_fresh:
             self.send_position(self.q)
-        self.get_logger().warn("Stale camera or joint feedback, pausing circular search")
+        self.get_logger().warning("Stale camera or joint feedback, pausing circular search")
 
     def update_search_tracking(self, now):
         if self.fresh_det():
@@ -383,7 +401,7 @@ class IBVSNode(Node):
         if self.lost_since is None:
             self.lost_since = now
             self.send_position(self.q)
-            self.get_logger().warn("Purple target lost, holding position")
+            self.get_logger().warning("Purple target lost, holding position")
         elif now - self.lost_since >= self.lost_timeout:
             self.search.resume_from(self.tracking_entry)
             self.resume_search()
@@ -402,11 +420,11 @@ class IBVSNode(Node):
         elif now - self.limit_since >= SEARCH_LIMIT_DWELL:
             self.send_position(self.q)
             if self.search.retry_from_limit(limit, self.tracking_entry):
-                self.get_logger().warn("Servo reached a joint limit, checking the opposite end of the sweep")
+                self.get_logger().warning("Servo reached a joint limit, checking the opposite end of the sweep")
                 self.resume_search()
             else:
                 self.search_finished = True
-                self.get_logger().warn("Servo remains blocked at a joint limit, holding position")
+                self.get_logger().warning("Servo remains blocked at a joint limit, holding position")
 
     def resume_search(self):
         self.tracking_entry = None

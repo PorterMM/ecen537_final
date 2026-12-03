@@ -1,0 +1,28 @@
+[INFO] [launch]: All log files can be found below /home/tband99/.ros/log/2026-12-02-17-02-48-945246-CB187-34Ub-167457
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [167501]
+[INFO] [create-2]: process started with pid [167502]
+[INFO] [robot_state_publisher-3]: process started with pid [167503]
+[INFO] [parameter_bridge-4]: process started with pid [167505]
+[robot_state_publisher-3] [INFO] [1796256169.839918784] [robot_state_publisher]: Robot initialized
+[create-2] [INFO] [1796256169.905036036] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 167502]
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[parameter_bridge-4] [INFO] [1796256170.853887051] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796256170.857316339] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796256170.857755369] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/depth_image (gz.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796256170.858034505] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/arm_world/model/two_link_arm/joint_state (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796256170.907222507] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/arm_world/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796256170.910086466] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/joint1/position_cmd (std_msgs/msg/Float64) -> /model/two_link_arm/joint/joint1/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796256170.911669170] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/joint2/position_cmd (std_msgs/msg/Float64) -> /model/two_link_arm/joint/joint2/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[gazebo-1] (2026-12-02 17:02:51.257) [error] [SimulationRunner.cc:274] Another world of the same name is running
+[robot_state_publisher-3] [WARN] [1796256171.393589277] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.416357406] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.433304196] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.706637577] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.757580116] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.826287047] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.848695042] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-3] [WARN] [1796256171.960484865] [robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[INFO] [gazebo-1]: process has finished cleanly [pid 167501]

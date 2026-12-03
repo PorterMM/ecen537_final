@@ -1,0 +1,44 @@
+[INFO] [1796255574.841148935] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796255575.086865948] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796255575.185020547] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[0.000632,-0.000393] camera_xy=[1.000000,0.000436]
+[INFO] [1796255578.103209369] [ibvs_node]: Purple target confirmed, engaging visual servo. TRIAL_EVENT TARGET_FOUND q=[1.385683,-1.107704] camera_xy=[0.572835,0.628664] pixel=[332.27,204.90]
+[INFO] [1796255578.104180662] [ibvs_node]: err=(308,155)px qdot=[ 0.181 -0.18 ]
+[INFO] [1796255579.137663927] [ibvs_node]: err=(195,95)px qdot=[ 0.107 -0.087]
+[INFO] [1796255580.170654321] [ibvs_node]: err=(113,51)px qdot=[ 0.061 -0.049]
+[INFO] [1796255581.171771999] [ibvs_node]: err=(58,26)px qdot=[ 0.031 -0.024]
+[INFO] [1796255582.204559610] [ibvs_node]: err=(32,14)px qdot=[ 0.017 -0.013]
+[INFO] [1796255583.237193963] [ibvs_node]: err=(20,9)px qdot=[ 0.011 -0.008]
+Traceback (most recent call last):
+  File "/home/tband99/repos/ecen537_final/ros2_ws/install_fresh/visual_servoing/lib/visual_servoing/ibvs_node", line 33, in <module>
+    sys.exit(load_entry_point('visual-servoing', 'console_scripts', 'ibvs_node')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 442, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1025, in _spin_once_impl
+    raise exception
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/task.py", line 351, in _execute_coroutine_step
+    result = coro.send(None)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 683, in handler
+    await call_coroutine()
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 535, in _execute
+    await await_or_execute(tmr.callback)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 139, in await_or_execute
+    return callback(*args)
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 244, in on_timer
+    self.update_search()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 330, in update_search
+    self.pause_search(joints_fresh)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 392, in pause_search
+    self.get_logger().warn("Stale camera or joint feedback, pausing circular search")
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RcutilsLogger' object has no attribute 'warn'
+[ros2run]: Process exited with failure 1

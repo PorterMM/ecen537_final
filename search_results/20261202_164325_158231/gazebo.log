@@ -1,0 +1,19 @@
+[INFO] [launch]: All log files can be found below /home/tband99/.ros/log/2026-12-02-16-43-26-391992-CB187-34Ub-158275
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [158305]
+[INFO] [create-2]: process started with pid [158306]
+[INFO] [robot_state_publisher-3]: process started with pid [158308]
+[INFO] [parameter_bridge-4]: process started with pid [158309]
+[robot_state_publisher-3] [INFO] [1796255006.630337442] [robot_state_publisher]: Robot initialized
+[parameter_bridge-4] [INFO] [1796255007.661216995] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796255007.668083283] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796255007.669057764] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/depth_image (gz.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796255007.669833003] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/arm_world/model/two_link_arm/joint_state (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796255007.670919721] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/arm_world/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796255007.673333883] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/joint1/position_cmd (std_msgs/msg/Float64) -> /model/two_link_arm/joint/joint1/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796255007.674915288] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/joint2/position_cmd (std_msgs/msg/Float64) -> /model/two_link_arm/joint/joint2/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[create-2] [INFO] [1796255009.141283341] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[INFO] [create-2]: process has finished cleanly [pid 158306]
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated

@@ -1,0 +1,4 @@
+[INFO] [1796258624.477695016] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796258624.775720289] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796258624.852340125] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[125.663935,-0.000537] camera_xy=[1.000000,-0.000039]
+[WARN] [1796258665.372701897] [ibvs_node]: Stale camera or joint feedback, pausing circular search

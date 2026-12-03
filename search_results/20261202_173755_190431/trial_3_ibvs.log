@@ -1,0 +1,33 @@
+[INFO] [1796258424.989125672] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796258425.147755139] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796258425.251576124] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[50.265253,0.000537] camera_xy=[1.000000,0.000039]
+[WARN] [1796258481.218283266] [ibvs_node]: Circular search exhausted, holding position. TRIAL_EVENT SEARCH_FAILED outcome=exhausted q=[75.394759,2.840192] camera_xy=[0.023053,0.148350]
+[ros2run]: Received signal:  Terminated
+Traceback (most recent call last):
+  File "/home/tband99/repos/ecen537_final/ros2_ws/install_fresh/visual_servoing/lib/visual_servoing/ibvs_node", line 33, in <module>
+    sys.exit(load_entry_point('visual-servoing', 'console_scripts', 'ibvs_node')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 442, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        timeout_sec, None, wait_condition)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 861, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+        entity_count.num_subscriptions,
+    ...<4 lines>...
+        entity_count.num_events,
+        self._context.handle)
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:110
+[ros2run]: Process exited with failure 1

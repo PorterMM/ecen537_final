@@ -17,7 +17,8 @@ ibvs_node:
     cam_offset_forward: 0.0  # camera offset from link-2 tip, along link 2 [m]
     cam_offset_left: 0.0     # camera offset from link-2 tip, to the left of link 2 [m]
     mount_yaw_deg: 0.0       # run once with calibrate_yaw:=true to find this
-    joint1_limits: [-3.14159, 3.14159]
+    # Software guard only; URDF joint1 is continuous and the search makes 4 turns.
+    joint1_limits: [-1000000.0, 1000000.0]
     joint2_limits: [-3.14159, 3.14159]
 
     # --- fallback intrinsics (camera_info overrides these when it arrives) ---
@@ -30,7 +31,7 @@ ibvs_node:
     gain: 0.5                # lambda. Lower if it oscillates, raise if it crawls.
     damping: 20.0            # singularity damping [px/rad]
     qdot_max: 0.25           # joint speed limit [rad/s], deliberately slow for first runs
-    tol_px: 3.0              # stop when the pixel error is below this
+    tol_px: 1.5              # stop when the pixel error is below this
     lost_timeout_s: 0.5      # stop if the circle isn't seen for this long
     enabled: false           # enable only after image/state/command bridges are confirmed
     search_enabled: false    # set at startup to sweep until the purple target is visible

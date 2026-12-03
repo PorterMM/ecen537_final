@@ -1,0 +1,48 @@
+[INFO] [1796257328.070633616] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796257328.173698142] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796257328.242519151] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[0.000225,-0.000539] camera_xy=[1.000000,-0.000044]
+[INFO] [1796257359.139252321] [ibvs_node]: Purple target confirmed, engaging visual servo. TRIAL_EVENT TARGET_FOUND q=[2.070442,-1.853397] camera_xy=[0.248712,0.546549] pixel=[201.04,435.10]
+[INFO] [1796257359.141406459] [ibvs_node]: err=(439,-75)px qdot=[ 0.246 -0.192]
+[INFO] [1796257360.166183080] [ibvs_node]: err=(265,-50)px qdot=[ 0.157 -0.103]
+[INFO] [1796257361.166580870] [ibvs_node]: err=(153,-29)px qdot=[ 0.094 -0.058]
+[INFO] [1796257362.177434905] [ibvs_node]: err=(90,-17)px qdot=[ 0.057 -0.034]
+[INFO] [1796257363.199245310] [ibvs_node]: err=(56,-10)px qdot=[ 0.036 -0.021]
+[INFO] [1796257364.199399786] [ibvs_node]: err=(32,-6)px qdot=[ 0.02  -0.012]
+[INFO] [1796257365.200141494] [ibvs_node]: err=(19,-4)px qdot=[ 0.012 -0.007]
+[INFO] [1796257366.201252206] [ibvs_node]: err=(12,-2)px qdot=[ 0.007 -0.004]
+[INFO] [1796257367.234450438] [ibvs_node]: err=(7,-1)px qdot=[ 0.004 -0.003]
+[INFO] [1796257368.235362320] [ibvs_node]: err=(4,-1)px qdot=[ 0.002 -0.001]
+[INFO] [1796257369.266787020] [ibvs_node]: err=(2,-0)px qdot=[ 0.002 -0.001]
+[INFO] [1796257370.133204201] [ibvs_node]: Centred over circle (error 1.5px). TRIAL_EVENT CENTERED q=[2.587963,-2.190670] camera_xy=[0.035745,0.456351] error_px=1.495
+[ros2run]: Received signal:  Terminated
+Traceback (most recent call last):
+  File "/home/tband99/repos/ecen537_final/ros2_ws/install_fresh/visual_servoing/lib/visual_servoing/ibvs_node", line 33, in <module>
+    sys.exit(load_entry_point('visual-servoing', 'console_scripts', 'ibvs_node')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 442, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1025, in _spin_once_impl
+    raise exception
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/task.py", line 351, in _execute_coroutine_step
+    result = coro.send(None)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 683, in handler
+    await call_coroutine()
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 564, in _execute
+    await await_or_execute(sub.callback, *msg_tuple)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 139, in await_or_execute
+    return callback(*args)
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 203, in on_image
+    if self.dbg_pub.get_subscription_count() > 0:
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/publisher.py", line 76, in get_subscription_count
+    return self.__publisher.get_subscription_count()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+rclpy._rclpy_pybind11.RCLError: failed to get subscription count: publisher's context is invalid, at ./src/rcl/publisher.c:427
+[ros2run]: Process exited with failure 1

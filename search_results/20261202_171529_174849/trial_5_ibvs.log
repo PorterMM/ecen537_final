@@ -1,0 +1,17 @@
+[INFO] [1796257120.094674345] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796257120.458976068] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796257120.591177785] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[-0.000320,0.000505] camera_xy=[1.000000,-0.000067]
+[INFO] [1796257141.422757691] [ibvs_node]: Purple target confirmed, engaging visual servo. TRIAL_EVENT TARGET_FOUND q=[2.964190,1.854788] camera_xy=[-0.438959,-0.408926] pixel=[269.88,426.55]
+[INFO] [1796257141.424003288] [ibvs_node]: err=(370,-67)px qdot=[-0.193  0.046]
+[INFO] [1796257142.457116061] [ibvs_node]: err=(207,-33)px qdot=[-0.113  0.043]
+[INFO] [1796257143.458079721] [ibvs_node]: err=(123,-20)px qdot=[-0.069  0.028]
+[INFO] [1796257144.458507012] [ibvs_node]: err=(74,-12)px qdot=[-0.042  0.018]
+[INFO] [1796257145.461553637] [ibvs_node]: err=(45,-7)px qdot=[-0.026  0.011]
+[INFO] [1796257146.490039169] [ibvs_node]: err=(27,-4)px qdot=[-0.016  0.007]
+[INFO] [1796257147.490827464] [ibvs_node]: err=(16,-3)px qdot=[-0.009  0.004]
+[INFO] [1796257148.492066232] [ibvs_node]: err=(10,-2)px qdot=[-0.006  0.003]
+[INFO] [1796257149.525870600] [ibvs_node]: err=(6,-1)px qdot=[-0.003  0.001]
+[INFO] [1796257150.557667423] [ibvs_node]: err=(3,-0)px qdot=[-0.002  0.001]
+[INFO] [1796257151.590607284] [ibvs_node]: err=(2,-0)px qdot=[-0.001  0.   ]
+[INFO] [1796257152.256608991] [ibvs_node]: Centred over circle (error 1.3px). TRIAL_EVENT CENTERED q=[2.580758,2.000656] camera_xy=[-0.488706,-0.229771] error_px=1.323
+[ros2run]: Received signal:  Terminated

@@ -1,0 +1,98 @@
+[INFO] [1796257160.886706084] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796257161.125661132] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796257161.216558730] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[0.000204,-0.000546] camera_xy=[1.000000,-0.000069]
+[INFO] [1796257212.716172586] [ibvs_node]: Purple target confirmed, engaging visual servo. TRIAL_EVENT TARGET_FOUND q=[-1.131577,-2.839980] camera_xy=[-0.124835,-0.083588] pixel=[289.49,632.99]
+[INFO] [1796257212.717969914] [ibvs_node]: err=(351,-273)px qdot=[-0.25  -0.201]
+[WARN] [1796257213.550499623] [ibvs_node]: Purple target lost, holding position
+[INFO] [1796257214.081982948] [ibvs_node]: Resuming circular search
+[INFO] [1796257214.949222039] [ibvs_node]: Purple target confirmed, engaging visual servo. TRIAL_EVENT TARGET_FOUND q=[-0.926477,-2.839692] camera_xy=[-0.105278,-0.107378] pixel=[297.14,568.19]
+[INFO] [1796257214.951650784] [ibvs_node]: err=(343,-208)px qdot=[-0.25  -0.143]
+[INFO] [1796257215.987211626] [ibvs_node]: err=(318,-182)px qdot=[-0.25  -0.161]
+[WARN] [1796257216.153559194] [ibvs_node]: Purple target lost, holding position
+[WARN] [1796257216.348781632] [ibvs_node]: Purple target lost, holding position
+[INFO] [1796257217.020284457] [ibvs_node]: err=(274,-162)px qdot=[-0.25  -0.157]
+[INFO] [1796257218.052670922] [ibvs_node]: err=(224,-212)px qdot=[-0.25  -0.205]
+[INFO] [1796257219.083395423] [ibvs_node]: err=(175,-254)px qdot=[-0.146 -0.198]
+[INFO] [1796257220.116929441] [ibvs_node]: err=(144,-272)px qdot=[-0.079 -0.184]
+[INFO] [1796257221.148788070] [ibvs_node]: err=(126,-281)px qdot=[-0.045 -0.178]
+[INFO] [1796257222.148954522] [ibvs_node]: err=(115,-285)px qdot=[-0.026 -0.176]
+[INFO] [1796257223.149471620] [ibvs_node]: err=(109,-288)px qdot=[-0.015 -0.174]
+[INFO] [1796257224.153417652] [ibvs_node]: err=(105,-289)px qdot=[-0.009 -0.173]
+[INFO] [1796257225.187474708] [ibvs_node]: err=(103,-290)px qdot=[-0.005 -0.173]
+[INFO] [1796257226.219909215] [ibvs_node]: err=(102,-290)px qdot=[-0.003 -0.173]
+[INFO] [1796257227.250085829] [ibvs_node]: err=(101,-291)px qdot=[-0.002 -0.172]
+[INFO] [1796257228.251857860] [ibvs_node]: err=(101,-291)px qdot=[-0.001 -0.172]
+[INFO] [1796257229.282553626] [ibvs_node]: err=(101,-291)px qdot=[-0.001 -0.172]
+[INFO] [1796257230.283052864] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257231.285428291] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257232.316189043] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257233.349464762] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257234.349684974] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257235.384021720] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257236.420495025] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257237.449410697] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257238.487385047] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257239.515139747] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257240.515428281] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257241.515932010] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257242.548359661] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257243.549983028] [ibvs_node]: err=(100,-291)px qdot=[-0.    -0.172]
+[INFO] [1796257244.583539728] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257245.615771414] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257246.616463337] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257247.619859798] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257248.621928819] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257249.649977438] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257250.683759190] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257251.716062609] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257252.716100828] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257253.716139396] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257254.719729883] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257255.748794676] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257256.783243604] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257257.816550236] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257258.849711861] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257259.882294882] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257260.915453086] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257261.915733501] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257262.949183122] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257263.983125556] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257264.984768347] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257266.015714207] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257267.055715875] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257268.083215172] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257269.083514282] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257270.088121751] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257271.116228690] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257272.151229078] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257273.190121611] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257274.215383302] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257275.215669452] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257276.216086431] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257277.249146897] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[INFO] [1796257278.282713759] [ibvs_node]: err=(100,-291)px qdot=[ 0.    -0.172]
+[ros2run]: Received signal:  Terminated
+Traceback (most recent call last):
+  File "/home/tband99/repos/ecen537_final/ros2_ws/install_fresh/visual_servoing/lib/visual_servoing/ibvs_node", line 33, in <module>
+    sys.exit(load_entry_point('visual-servoing', 'console_scripts', 'ibvs_node')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 442, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        timeout_sec, None, wait_condition)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 889, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
+[ros2run]: Process exited with failure 1

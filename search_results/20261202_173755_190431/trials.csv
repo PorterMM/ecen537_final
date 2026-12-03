@@ -1,0 +1,6 @@
+trial,seed,target_x_m,target_y_m,start_camera_x_m,start_camera_y_m,start_distance_m,search_time_to_find_s,found_camera_x_m,found_camera_y_m,distance_at_find_m,time_to_center_s,center_camera_x_m,center_camera_y_m,camera_travel_m,final_distance_m,final_offset_x_mm,final_offset_y_mm,center_error_px,result,log_file
+1,1796258275,-0.460100,-0.214100,1.000000,0.000000,1.475714,,,,,,,,,,,,,search_failed,/home/tband99/repos/ecen537_final/search_results/20261202_173755_190431/trial_1_ibvs.log
+2,1796258276,0.240900,-0.564600,1.000000,-0.000039,0.946024,,,,,,,,,,,,,search_failed,/home/tband99/repos/ecen537_final/search_results/20261202_173755_190431/trial_2_ibvs.log
+3,1796258277,0.508400,-0.328600,1.000000,0.000039,0.591333,,,,,,,,,,,,,search_failed,/home/tband99/repos/ecen537_final/search_results/20261202_173755_190431/trial_3_ibvs.log
+4,1796258278,-0.505800,-0.069600,1.000000,-0.000039,1.507406,,,,,,,,,,,,,search_failed,/home/tband99/repos/ecen537_final/search_results/20261202_173755_190431/trial_4_ibvs.log
+5,1796258279,0.493300,-0.358700,1.000000,0.000039,0.620837,,,,,,,,,,,,,search_failed,/home/tband99/repos/ecen537_final/search_results/20261202_173755_190431/trial_5_ibvs.log

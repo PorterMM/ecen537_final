@@ -1,0 +1,12 @@
+Trials: 5
+Centered successfully: 5 (100.0%)
+Mean time to target detection: 16.962 s
+Mean time to center target: 28.022 s
+Mean final camera-to-target distance: 0.0005 m
+Mean absolute ground-plane X offset: 0.42 mm
+Mean absolute ground-plane Y offset: 0.28 mm
+Mean initial camera-to-target distance: 1.0283 m
+Mean camera-to-target distance at detection: 0.2131 m
+Mean camera travel until centered: 1.0283 m
+Mean final image-centering error: 1.46 px
+Median time to target detection: 13.591 s

@@ -1,0 +1,43 @@
+[INFO] [1796256335.484350540] [ibvs_node]: IBVS node up. state=RUN depth=0.357 m. Waiting for image + joint_states...
+[INFO] [1796256335.784903520] [ibvs_node]: Using camera_info: f=674.4px c=(640.0,360.0) 1280x720
+[INFO] [1796256335.892923077] [ibvs_node]: Circular search started. TRIAL_EVENT SEARCH_STARTED q=[0.000227,-0.000538] camera_xy=[1.000000,-0.000042]
+[INFO] [1796256363.846553533] [ibvs_node]: Purple target confirmed, engaging visual servo. TRIAL_EVENT TARGET_FOUND q=[0.619644,-1.853618] camera_xy=[0.572288,-0.181532] pixel=[299.95,299.24]
+[INFO] [1796256363.848586236] [ibvs_node]: err=(340,61)px qdot=[ 0.179 -0.05 ]
+[INFO] [1796256364.879867055] [ibvs_node]: err=(208,34)px qdot=[ 0.114 -0.043]
+[INFO] [1796256365.880844358] [ibvs_node]: err=(117,19)px qdot=[ 0.065 -0.027]
+[INFO] [1796256366.914114911] [ibvs_node]: err=(68,11)px qdot=[ 0.039 -0.017]
+[INFO] [1796256367.915047204] [ibvs_node]: err=(43,7)px qdot=[ 0.025 -0.011]
+[INFO] [1796256368.947493442] [ibvs_node]: err=(23,4)px qdot=[ 0.013 -0.006]
+[INFO] [1796256369.980809786] [ibvs_node]: err=(14,2)px qdot=[ 0.008 -0.004]
+[INFO] [1796256370.981655779] [ibvs_node]: err=(8,1)px qdot=[ 0.005 -0.002]
+[INFO] [1796256372.016557536] [ibvs_node]: err=(4,1)px qdot=[ 0.003 -0.001]
+[INFO] [1796256372.816413657] [ibvs_node]: Centred over circle (error 3.0px). TRIAL_EVENT CENTERED q=[0.975285,-1.992775] camera_xy=[0.543218,-0.011465] error_px=2.985
+[ros2run]: Received signal:  Terminated
+Traceback (most recent call last):
+  File "/home/tband99/repos/ecen537_final/ros2_ws/install_fresh/visual_servoing/lib/visual_servoing/ibvs_node", line 33, in <module>
+    sys.exit(load_entry_point('visual-servoing', 'console_scripts', 'ibvs_node')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/tband99/repos/ecen537_final/ros2_ws/build/visual_servoing/visual_servoing/ibvs_node.py", line 442, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        timeout_sec, None, wait_condition)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 861, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+        entity_count.num_subscriptions,
+    ...<4 lines>...
+        entity_count.num_events,
+        self._context.handle)
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:110
+[ros2run]: Process exited with failure 1

@@ -1,0 +1,11 @@
+trial,seed,target_x_m,target_y_m,start_camera_x_m,start_camera_y_m,start_distance_m,search_time_to_find_s,found_camera_x_m,found_camera_y_m,distance_at_find_m,time_to_center_s,center_camera_x_m,center_camera_y_m,camera_travel_m,final_distance_m,center_error_px,result,log_file
+1,1796255386,0.640700,0.228500,1.000000,0.000000,0.425804,12.232,0.807948,0.265522,0.171297,21.266,0.641666,0.229102,0.425313,0.001138,2.906,centered,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_1_ibvs.log
+2,1796255387,-0.703600,0.342800,1.000000,-0.000041,1.737755,18.784,-0.769675,0.361789,0.068749,25.980,-0.705218,0.343011,1.739383,0.001632,2.984,centered,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_2_ibvs.log
+3,1796255388,-0.715300,-0.411400,1.000000,-0.000282,1.763880,18.831,-0.756626,-0.388204,0.047391,25.697,-0.716300,-0.410568,1.764659,0.001301,2.923,centered,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_3_ibvs.log
+4,1796255389,-0.830500,-0.299500,1.000000,0.000490,1.854919,,,,,,,,,,,node_exited,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_4_ibvs.log
+5,1796255390,-0.162600,0.699200,1.000000,-0.000140,1.356730,,,,,,,,,,,node_exited,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_5_ibvs.log
+6,1796255391,-0.211600,-0.307000,1.000000,0.000551,1.250025,23.841,-0.430747,-0.418290,0.245786,,,,,,,node_exited,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_6_ibvs.log
+7,1796255392,-0.340700,-0.014600,1.000000,0.000042,1.340780,,,,,,,,,,,node_exited,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_7_ibvs.log
+8,1796255393,0.412100,0.650500,1.000000,0.000436,0.876476,2.918,0.572835,0.628664,0.162211,,,,,,,node_exited,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_8_ibvs.log
+9,1796255394,-0.804500,0.317800,1.000000,-0.000228,1.832311,17.054,-0.780424,0.337833,0.031321,23.054,-0.803096,0.318664,1.831078,0.001649,2.990,centered,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_9_ibvs.log
+10,1796255395,-0.411100,0.259900,1.000000,0.000615,1.434724,,,,,,,,,,,node_exited,/home/tband99/repos/ecen537_final/search_results/20261202_164945_158977/trial_10_ibvs.log

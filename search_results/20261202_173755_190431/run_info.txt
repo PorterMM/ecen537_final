@@ -1,0 +1,9 @@
+Started: 2026-12-02T17:37:56-07:00
+ROS distribution: lyrical
+Trials requested: 10
+Search timeout per trial: 120 s
+Pose hold between trial result and next reset: 4 s
+Depth estimate: 0.357 m
+Neutral pose: joint1 angle equivalent to 0 rad (nearest full turn), joint2=0 rad
+Target sampler: random area-uniform in radii 0.15 m to 0.95 m
+IBVS parameters: /home/tband99/repos/ecen537_final/ros2_ws/install_fresh/visual_servoing/share/visual_servoing/config/ibvs_params.yaml

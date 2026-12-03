@@ -50,7 +50,7 @@
   </link>
 
   <!-- First rotating joint -->
-  <joint name="joint1" type="revolute">
+  <joint name="joint1" type="continuous">
 
     <parent link="base_link"/>
     <child link="link1"/>
@@ -58,8 +58,7 @@
     <origin xyz="0 0 0.4" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
 
-    <limit lower="-3.14159" upper="3.14159"
-           effort="20" velocity="2"/>
+    <limit effort="20" velocity="2"/>
 
     <dynamics damping="0.1" friction="0.01"/>
 

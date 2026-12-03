@@ -1,0 +1,10 @@
+Trials: 10
+Centered successfully: 4 (40.0%)
+Mean time to target detection: 16.725 s
+Mean time to center target: 23.999 s
+Mean final camera-to-target distance: 0.0014 m
+Mean initial camera-to-target distance: 1.3873 m
+Mean camera-to-target distance at detection: 0.1211 m
+Mean camera travel until centered: 1.4401 m
+Mean final image-centering error: 2.95 px
+Median time to target detection: 17.919 s

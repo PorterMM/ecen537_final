@@ -1,0 +1,35 @@
+[INFO] [launch]: All log files can be found below /home/tband99/.ros/log/2026-12-02-17-47-00-682951-CB187-34Ub-198117
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [198160]
+[INFO] [create-2]: process started with pid [198161]
+[INFO] [robot_state_publisher-3]: process started with pid [198163]
+[INFO] [parameter_bridge-4]: process started with pid [198164]
+[robot_state_publisher-3] [INFO] [1796258820.876904073] [robot_state_publisher]: Robot initialized
+[parameter_bridge-4] [INFO] [1796258821.919228443] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796258821.924228442] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796258821.924620325] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/d405/depth_image (gz.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796258821.924929142] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/arm_world/model/two_link_arm/joint_state (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796258821.925412394] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/arm_world/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796258821.926243414] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/joint1/position_cmd (std_msgs/msg/Float64) -> /model/two_link_arm/joint/joint1/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796258821.926848251] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/joint2/position_cmd (std_msgs/msg/Float64) -> /model/two_link_arm/joint/joint2/0/cmd_pos (gz.msgs.Double)] (Lazy 0)
+[create-2] [INFO] [1796258823.383278721] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[INFO] [create-2]: process has finished cleanly [pid 198161]
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[gazebo-1] [1;33mWarning [Utils.cc:119][0m [/sdf/model[@name="two_link_arm"]/link[@name="link2"]/sensor[@name="d405"]/camera/optical_frame_id]: SDF Element[optical_frame_id] is deprecated
+[INFO] [gz-5]: process started with pid [198445]
+[gz-5] data: true
+[gz-5] 
+[INFO] [gz-5]: process has finished cleanly [pid 198445]
+[parameter_bridge-4] [INFO] [1796258828.905490238] [ros_gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[parameter_bridge-4] [INFO] [1796259036.057195145] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-3] [INFO] [1796259036.057519229] [rclcpp]: signal_handler(signum=2)
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 198163]
+[ERROR] [parameter_bridge-4]: process has died [pid 198164, exit code -11, cmd '/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge --ros-args --params-file /tmp/launch_params_6mfcy_zr'].
+[ERROR] [gazebo-1]: process[gazebo-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [gazebo-1]: sending signal 'SIGTERM' to process[gazebo-1]
+[ERROR] [gazebo-1]: process has died [pid 198160, exit code -15, cmd 'ruby /opt/ros/lyrical/opt/gz_tools_vendor/bin/gz sim -r  /home/tband99/repos/ecen537_final/ros2_ws/install_fresh/two_link_arm/share/two_link_arm/worlds/arm_world.sdf --force-version 10'].

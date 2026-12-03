@@ -1,0 +1,21 @@
+publisher: beginning loop
+publishing #1: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #2: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #3: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #4: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #5: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #6: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #7: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #8: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #9: std_msgs.msg.Float64(data=31.415926536)
+
+publishing #10: std_msgs.msg.Float64(data=31.415926536)
+

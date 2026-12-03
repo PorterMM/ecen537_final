@@ -21,6 +21,7 @@ IMAGE_MARGIN = 0.12
 CONFIRMATION_FRAMES = 3
 LIMIT_RETRY_MARGIN = 0.4
 REACQUIRE_TRAVEL = 0.12
+SWEEP_DIRECTION = 1.0  # Positive joint-1 rotation for every ring.
 
 
 class CircularSearch:
@@ -34,19 +35,23 @@ class CircularSearch:
         self.offset_angle = math.atan2(left, forward)
         self.elbow_sign = 1 if start[1] + self.offset_angle >= 0 else -1
 
-        first, last = arm.q_limits[0]
-        if abs(start[0] - last) < abs(start[0] - first):
-            first, last = last, first
         self.waypoints = deque()
         self.rejoin_waypoint = None
         self.last_lost_position = None
         self.rejected_limits = set()
+        q1 = float(start[0])
         for radius in RADII_M:
             elbow = self.elbow_at_radius(radius)
             if elbow is None:
                 raise ValueError(f'Circular search radius {radius:.2f} m is unreachable')
-            self.waypoints.extend([np.array([first, elbow]), np.array([last, elbow])])
-            first, last = last, first
+            # Hold the base angle while moving to this ring, then complete one
+            # full revolution in the same direction. The continuous base joint
+            # can accumulate angle across all four rings without unwinding.
+            self.waypoints.extend([
+                np.array([q1, elbow]),
+                np.array([q1 + SWEEP_DIRECTION * math.tau, elbow]),
+            ])
+            q1 += SWEEP_DIRECTION * math.tau
         self.reset_progress()
 
     def elbow_at_radius(self, radius):
@@ -85,14 +90,13 @@ class CircularSearch:
         heading = math.atan2(target[1], target[0])
         first_joint = heading - math.atan2(self.length * math.sin(elbow),
                                             self.arm.l1 + self.length * math.cos(elbow))
+        # Lift the equivalent IK angle to the turn nearest the measured joint
+        # angle. This preserves the continuous joint's unwrapped position.
+        first_joint = q[0] + math.remainder(first_joint - q[0], math.tau)
         lo, hi = self.arm.q_limits[0]
-        middle = (lo + hi) / 2
-        first_joint = middle + math.remainder(first_joint - middle, math.tau)
-        # Near the seam, reject the sighting from the end that would require wrapping
-        # joint 1. The sweep can see the target at the other end.
         if any(abs(first_joint - limit) < LIMIT_RETRY_MARGIN for limit in self.rejected_limits):
             return False
-        return lo - 1e-5 <= first_joint <= hi + 1e-5 and abs(first_joint - q[0]) < math.pi
+        return lo - 1e-5 <= first_joint <= hi + 1e-5
 
     def reset_progress(self):
         self.best_distance = math.inf
